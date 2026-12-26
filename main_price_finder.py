@@ -32,8 +32,7 @@ if photo:
         if "error" in data:
             st.warning(data["error"])
             st.stop()
-        #for item in data.get("shopping_result",[])[:5]:
-         #    print(item.get("source"), item.get("price"), item.get("product_link"))
+       
         results=data.get("shopping_results",[])
         if results==[]:
             st.write("no result")
@@ -41,7 +40,7 @@ if photo:
             items=[]
             for i in results:
                 title=i.get("title","").lower()
-                if "extracted_price" in i and "cover" not in title:
+                if "extracted_price" in i and not any(word in title for word in ("cover", "case", "protection", "temper")):        
                     items.append(i)
             if items:
                 cheap=min(items,key=lambda r:r["extracted_price"])
