@@ -8,7 +8,7 @@ load_dotenv()
 params = {
     "engine": "google_shopping",
     "q": "IQOO Z11 lite",
-    "gl": "in",    # search in India
+    "gl": "in",    
     "api_key": os.getenv("SERPAPI_KEY"),
 }
 
@@ -20,9 +20,9 @@ if "error" in data:
 
 for item in data.get("shopping_results", [])[:5]:
     print(item.get("source"), item.get("price"), item.get("product_link"))
-#data.get("shopping_results", []) takes the list of results, or an empty list if there are none.
-#[:5] keeps only the first five.
-#The loop prints each one's shop, price and link.
+#data.get("shopping_results", []) takes the list of results or an empty list if there are none
+#[:5] keeps only the first 5
+#The loop prints each ones shop, price and link
 
 
 
